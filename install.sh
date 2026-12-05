@@ -119,6 +119,25 @@ if [ "$OS" = darwin ] && [ -f "$GHOSTTY_MAC_CONFIG" ] && [ ! -L "$GHOSTTY_MAC_CO
   echo "moved $GHOSTTY_MAC_CONFIG -> $backup"
 fi
 
+# claude skills -- copied, not linked. each skill in the repo replaces the
+# same-named one in ~/.claude/skills; skills that only exist there are left
+# alone. refuse if that dir resolves into the repo, or the rm -rf below would
+# delete the sources.
+CLAUDE_SKILLS="$HOME/.claude/skills"
+mkdir -p "$CLAUDE_SKILLS"
+skills_real="$(cd "$CLAUDE_SKILLS" && pwd -P)"
+if [ "$skills_real" = "$DOTFILES" ] || [ "${skills_real#"$DOTFILES"/}" != "$skills_real" ]; then
+  echo "skipping claude skills: $CLAUDE_SKILLS resolves inside $DOTFILES" >&2
+else
+  for skill in "$DOTFILES"/.claude/skills/*/; do
+    [ -d "$skill" ] || continue
+    skill="${skill%/}"
+    name="$(basename "$skill")"
+    rm -rf "$CLAUDE_SKILLS/$name"
+    cp -R "$skill" "$CLAUDE_SKILLS/$name"
+  done
+fi
+
 # jetbrains mono -- the family the ghostty config asks for. a missing font only
 # costs a fallback glyph, so warn instead of exiting.
 install_pkg jetbrains-mono \
