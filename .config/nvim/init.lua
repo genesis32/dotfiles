@@ -319,7 +319,8 @@ map("n", "<F2>", ":%!python3 -m json.tool<CR>", { desc = "Format JSON" })
 map('t', '<Esc><Esc>', [[<C-\><C-n>]])
 
 -- NvimTree
-map("n", "<leader>fo", ":NvimTreeToggle<CR>", { desc = "Neogit" })
+map("n", "<leader>fs", ":NvimTreeFindFile<CR>", { desc = "nvim tree show" })
+map("n", "<leader>fo", ":NvimTreeToggle<CR>", { desc = "nvim tree toggle" })
 
 if vim.g.neovide == true then
 
